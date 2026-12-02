@@ -1,0 +1,688 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protecția și corecția vederii</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #071426;
+    --blue: #12365b;
+    --cyan: #36d6e7;
+    --light: #dffaff;
+    --white: #ffffff;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: white;
+    line-height: 1.7;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(7,20,38,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #214566;
+    padding: 15px 7%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--cyan);
+    font-size: 21px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 8px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--cyan);
+}
+
+.hero {
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 8%;
+    background:
+    radial-gradient(circle at 50% 45%, #174c72 0%, transparent 55%),
+    linear-gradient(135deg,#071426,#102d4b,#071426);
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero .tag {
+    color: var(--cyan);
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 7vw, 72px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.hero p {
+    color: #c7d9e9;
+    font-size: 18px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.main-button {
+    display: inline-block;
+    margin-top: 35px;
+    background: var(--cyan);
+    color: #071426;
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.main-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px #36d6e755;
+}
+
+section {
+    padding: 85px 8%;
+    scroll-margin-top: 65px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.section-title span {
+    color: var(--cyan);
+}
+
+.subtitle {
+    text-align: center;
+    color: #a9c3d8;
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 22px;
+}
+
+.card {
+    background: linear-gradient(145deg,#112d49,#0b2036);
+    border: 1px solid #254b69;
+    padding: 27px;
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--cyan);
+}
+
+.card .icon {
+    font-size: 37px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: var(--cyan);
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #c3d3e2;
+    font-size: 15px;
+}
+
+.info-box {
+    background: linear-gradient(120deg,#103b59,#12506a);
+    border-left: 4px solid var(--cyan);
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.info-box h3 {
+    color: var(--cyan);
+    margin-bottom: 10px;
+}
+
+.eye-diagram {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 35px auto;
+    max-width: 700px;
+    min-height: 220px;
+    border: 1px solid #285477;
+    border-radius: 20px;
+    background: radial-gradient(circle,#164b6b,#0b2036);
+    text-align: center;
+    padding: 30px;
+}
+
+.eye-diagram div {
+    font-size: 85px;
+}
+
+.fact {
+    text-align: center;
+    padding: 40px;
+    border-radius: 20px;
+    background: linear-gradient(120deg,#10405c,#11617a);
+    margin-top: 35px;
+}
+
+.fact strong {
+    display: block;
+    font-size: 45px;
+    color: var(--cyan);
+}
+
+.conclusion {
+    text-align: center;
+    background: linear-gradient(135deg,#123c59,#071426);
+    border-radius: 22px;
+    padding: 45px 30px;
+    max-width: 900px;
+    margin: auto;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #91a9bd;
+    border-top: 1px solid #21415b;
+    font-size: 13px;
+}
+
+footer span {
+    color: var(--cyan);
+}
+
+@media(max-width:650px) {
+    header {
+        padding: 12px 5%;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 3px 5px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <div class="logo">◉ VEDEREA</div>
+    <div>
+        <a href="#acasa">Acasă</a>
+        <a href="#ochiul">Ochiul</a>
+        <a href="#defecte">Defecte</a>
+        <a href="#corectie">Corecție</a>
+        <a href="#protectie">Protecție</a>
+    </div>
+</nav>
+</header>
+
+<!-- PAGINA PRINCIPALA -->
+
+<div class="hero" id="acasa">
+<div class="hero-content">
+
+    <div class="tag">PROIECT LA FIZICĂ</div>
+
+    <h1>
+        Protecția și<br>
+        <span>corecția vederii</span>
+    </h1>
+
+    <p>
+        Ochiul uman este un sistem optic complex,
+        care ne permite să descoperim lumea prin intermediul luminii.
+        Să învățăm cum funcționează și cum îl putem proteja!
+    </p>
+
+    <a href="#ochiul" class="main-button">
+        Descoperă proiectul →
+    </a>
+
+</div>
+</div>
+
+<!-- STRUCTURA OCHIULUI -->
+
+<section id="ochiul">
+
+<h2 class="section-title">
+Structura <span>ochiului</span>
+</h2>
+
+<p class="subtitle">
+Ochiul este organul principal al văzului și funcționează asemenea unui aparat optic.
+</p>
+
+<div class="eye-diagram">
+    <div>👁️</div>
+</div>
+
+<div class="cards">
+
+<div class="card">
+    <div class="icon">🔍</div>
+    <h3>Corneea</h3>
+    <p>
+    Este partea transparentă din fața ochiului.
+    Refractă lumina și contribuie la formarea imaginii.
+    </p>
+</div>
+
+<div class="card">
+    <div class="icon">💠</div>
+    <h3>Cristalinul</h3>
+    <p>
+    Este o lentilă naturală care își schimbă forma
+    pentru a focaliza lumina pe retină.
+    </p>
+</div>
+
+<div class="card">
+    <div class="icon">🌈</div>
+    <h3>Irisul și pupila</h3>
+    <p>
+    Irisul controlează dimensiunea pupilei,
+    reglând cantitatea de lumină care pătrunde în ochi.
+    </p>
+</div>
+
+<div class="card">
+    <div class="icon">✨</div>
+    <h3>Retina</h3>
+    <p>
+    Este stratul sensibil la lumină unde se formează
+    imaginea reală, micșorată și răsturnată.
+    </p>
+</div>
+
+<div class="card">
+    <div class="icon">⚡</div>
+    <h3>Nervul optic</h3>
+    <p>
+    Transmite impulsurile nervoase de la retină
+    către creier, unde informația este interpretată.
+    </p>
+</div>
+
+</div>
+
+<div class="info-box">
+<h3>Legătura cu fizica</h3>
+<p>
+Ochiul funcționează pe baza fenomenului de refracție
+a luminii. Corneea și cristalinul deviază razele luminoase
+și le focalizează pe retină.
+</p>
+</div>
+
+</section>
+
+<!-- FUNCTIONAREA VEDERII -->
+
+<section class="light-section">
+
+<h2 class="section-title">
+Cum funcționează <span>vederea?</span>
+</h2>
+
+<p class="subtitle">
+Procesul vederii are loc datorită interacțiunii dintre lumină,
+ochi și creier.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>01. Lumina</h3>
+<p>
+Razele luminoase reflectate de obiecte pătrund
+în ochi prin cornee și pupilă.
+</p>
+</div>
+
+<div class="card">
+<h3>02. Refracția</h3>
+<p>
+Corneea și cristalinul refractă lumina,
+concentrând razele pe retină.
+</p>
+</div>
+
+<div class="card">
+<h3>03. Imaginea</h3>
+<p>
+Pe retină se formează o imagine reală,
+micșorată și răsturnată.
+</p>
+</div>
+
+<div class="card">
+<h3>04. Creierul</h3>
+<p>
+Nervul optic transmite informația,
+iar creierul o interpretează.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- DEFECTELE VEDERII -->
+
+<section id="defecte">
+
+<h2 class="section-title">
+Defectele <span>vederii</span>
+</h2>
+
+<p class="subtitle">
+Uneori, razele luminoase nu se focalizează corect pe retină.
+Acest lucru poate provoca diferite defecte de vedere.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">👓</div>
+<h3>Miopia</h3>
+<p>
+Persoana vede bine obiectele apropiate,
+dar obiectele îndepărtate apar neclare.
+Imaginea se formează în fața retinei.
+</p>
+<div class="info-box">
+<strong>Corecție:</strong>
+Lentile divergente (concave).
+</div>
+</div>
+
+<div class="card">
+<div class="icon">🔎</div>
+<h3>Hipermetropia</h3>
+<p>
+Persoana poate avea dificultăți în vederea
+obiectelor apropiate. Imaginea tinde să se formeze
+în spatele retinei.
+</p>
+<div class="info-box">
+<strong>Corecție:</strong>
+Lentile convergente (convexe).
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- CORECTIA VEDERII -->
+
+<section class="light-section" id="corectie">
+
+<h2 class="section-title">
+Corecția <span>vederii</span>
+</h2>
+
+<p class="subtitle">
+Există mai multe metode prin care pot fi corectate
+diferitele defecte de vedere.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">👓</div>
+<h3>Ochelarii de vedere</h3>
+<p>
+Ochelarii folosesc lentile speciale care modifică
+direcția razelor luminoase pentru a forma o imagine
+clară pe retină.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">🔵</div>
+<h3>Lentilele de contact</h3>
+<p>
+Sunt lentile subțiri aplicate pe suprafața ochiului.
+Ele corectează vederea și oferă un câmp vizual larg.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">🔬</div>
+<h3>Corecția chirurgicală</h3>
+<p>
+Unele defecte de vedere pot fi corectate prin
+intervenții medicale specializate, recomandate
+și realizate de medici.
+</p>
+</div>
+
+</div>
+
+<div class="info-box">
+<h3>Rolul lentilelor în fizică</h3>
+<p>
+Lentilele convergente apropie razele luminoase,
+iar lentilele divergente îndepărtează razele luminoase.
+Prin alegerea corectă a lentilelor se poate corecta
+modul în care lumina ajunge pe retină.
+</p>
+</div>
+
+</section>
+
+<!-- PROTECTIA VEDERII -->
+
+<section id="protectie">
+
+<h2 class="section-title">
+Protecția <span>ochilor</span>
+</h2>
+
+<p class="subtitle">
+Sănătatea ochilor trebuie protejată în fiecare zi.
+Obiceiurile corecte ne ajută să menținem o vedere sănătoasă.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">📱</div>
+<h3>Pauze de la ecrane</h3>
+<p>
+Fă pauze regulate atunci când folosești telefonul
+sau calculatorul și privește periodic la distanță.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">💡</div>
+<h3>Iluminare corectă</h3>
+<p>
+Citește și scrie într-un spațiu bine iluminat.
+Evită lumina foarte slabă sau reflexiile puternice.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">🥕</div>
+<h3>Alimentație echilibrată</h3>
+<p>
+Consumă legume, fructe și alimente variate
+care furnizează nutrienți importanți pentru organism.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">🧼</div>
+<h3>Igiena ochilor</h3>
+<p>
+Spală-te pe mâini înainte de a atinge ochii
+și respectă regulile de igienă pentru lentilele de contact.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">🩺</div>
+<h3>Control medical</h3>
+<p>
+Efectuează controale oftalmologice periodice
+pentru a depista la timp eventualele probleme de vedere.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CURIOZITATI -->
+
+<section class="light-section">
+
+<h2 class="section-title">
+Fapte interesate despre <span>vedere</span>
+</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>1 Fapt</h3>
+<p>
+Ochiul uman poate distinge milioane de nuanțe de culori.
+</p>
+</div>
+
+<div class="card">
+<h3>2 Fapt</h3>
+<p>
+Pupila se micșorează la lumină puternică și se dilată
+în condiții de lumină slabă.
+</p>
+</div>
+
+<div class="card">
+<h3>3 Fapt</h3>
+<p>
+Cristalinul funcționează ca o lentilă naturală
+cu distanță focală variabilă.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CONCLUZIE -->
+
+<section>
+
+<div class="conclusion">
+
+<h2 class="section-title">
+<span>Concluzie</span>
+</h2>
+
+<p>
+Vederea este unul dintre cele mai importante simțuri ale omului.
+Studierea ochiului ne ajută să înțelegem aplicarea legilor
+opticii în viața de zi cu zi. Lentilele, refracția luminii
+și formarea imaginilor demonstrează legătura dintre fizică
+și funcționarea organismului uman.
+
+Prin protejarea ochilor, respectarea regulilor de igienă
+și controalele medicale periodice putem avea grijă
+de sănătatea vederii noastre.
+</p>
+
+<br>
+
+<h3 style="color:#36d6e7">
+Vă mulțumim pentru atenție!
+</h3>
+
+</div>
+
+</section>
+
+<footer>
+<p>Proiect la fizică | <span>Protecția și corecția vederii</span></p>
+<p>Realizat de elevul clasei a IX-a „A”, Ruziev Rustam</p>
+</footer>
+
+</body>
+</html>
